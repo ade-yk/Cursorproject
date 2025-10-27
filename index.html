@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: Arial, sans-serif;
+background-color: #f5f5f5;
+}
+
+.pricing {
+width: 100%;
+max-width: 300px;
+background-color: #fff;
+box-shadow: 0 0 10px #ccc;
+padding: 20px;
+text-align: left;
+border-radius: 8px;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+display: flex;
+flex-direction: column;
+}
+
+.pricing:hover {
+transform: translateY(-5px);
+box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+margin-bottom: 10px;
+}
+
+.price {
+font-size: 18px;
+color: green;
+margin-bottom: 15px;
+font-weight: bold;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+margin-bottom: 20px;
+flex-grow: 1;
+}
+
+.features li {
+padding: 8px 0;
+border-bottom: 1px solid #eee;
+}
+
+.features li:last-child {
+border-bottom: none;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 12px 24px;
+border: none;
+margin-top: auto;
+cursor: pointer;
+width: 100%;
+font-size: 16px;
+border-radius: 5px;
+transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+background: darkblue;
+transform: scale(1.02);
+}
+
+.btn:active {
+transform: scale(0.98);
+}
+
+.container {
+display: flex;
+gap: 20px;
+flex-wrap: wrap;
+justify-content: center;
+padding: 20px;
+align-items: stretch;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+.container {
+  flex-direction: column;
+  padding: 15px;
+  gap: 15px;
+}
+
+.pricing {
+  max-width: 100%;
+}
+
+.title {
+  font-size: 20px;
+}
+
+.price {
+  font-size: 16px;
+}
+}
+
+@media (max-width: 480px) {
+.title {
+  font-size: 18px;
+}
+
+.price {
+  font-size: 15px;
+}
+
+.btn {
+  font-size: 14px;
+  padding: 10px 20px;
+}
+
+.features li {
+  padding: 6px 0;
+}
+}
+</style>
+</head>
+<body>
+
+<div id="cards-container" class="container"></div>
+
+<script>
+// Reusable Card Component
+class Card {
+  constructor(title, price, features, buttonText = 'Start Trial', buttonColor = 'blue', onClickCallback = null) {
+    this.title = title;
+    this.price = price;
+    this.features = features;
+    this.buttonText = buttonText;
+    this.buttonColor = buttonColor;
+    this.onClickCallback = onClickCallback;
+    this.cardElement = null;
+  }
+
+  createCard() {
+    const cardDiv = document.createElement('div');
+    cardDiv.className = 'pricing';
+    
+    cardDiv.innerHTML = `
+      <h2 class="title">${this.title}</h2>
+      <p class="price">${this.price}</p>
+      <ul class="features">
+        ${this.features.map(feature => `<li>${feature}</li>`).join('')}
+      </ul>
+      <button class="btn" style="background: ${this.buttonColor}">${this.buttonText}</button>
+    `;
+    
+    // Add click event listener to button
+    const button = cardDiv.querySelector('.btn');
+    button.addEventListener('click', () => {
+      this.handleClick();
+    });
+    
+    this.cardElement = cardDiv;
+    return cardDiv;
+  }
+
+  handleClick() {
+    console.log(`Clicked on ${this.title}`);
+    alert(`You selected: ${this.title}\nPrice: ${this.price}`);
+    
+    // Call custom callback if provided
+    if (this.onClickCallback) {
+      this.onClickCallback(this.title, this.price);
+    }
+  }
+
+  render(container) {
+    const card = this.createCard();
+    container.appendChild(card);
+  }
+}
+
+// Example Usage - Multiple Cards
+const container = document.getElementById('cards-container');
+
+// Basic Plan
+const basicCard = new Card(
+  'Basic Plan',
+  '$9.99 /month',
+  ['1 GB Storage', 'Basic Support', 'All Core Features']
+);
+basicCard.render(container);
+
+// Pro Plan
+const proCard = new Card(
+  'Pro Plan',
+  '$19.99 /month',
+  ['10 GB Storage', 'Priority Support', 'All Core Features', 'Advanced Analytics', 'API Access'],
+  'Get Started',
+  'green'
+);
+proCard.render(container);
+
+// Premium Plan
+const premiumCard = new Card(
+  'Premium Plan',
+  '$39.99 /month',
+  ['Unlimited Storage', '24/7 Support', 'All Features', 'Advanced Analytics', 'API Access', 'Custom Integrations'],
+  'Contact Sales',
+  'purple'
+);
+premiumCard.render(container);
+</script>
+
+</body>
+</html>
